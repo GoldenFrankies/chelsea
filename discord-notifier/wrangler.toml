@@ -1,0 +1,15 @@
+# การตั้งค่า Cloudflare Worker สำหรับทีม Chelsea (Free Tier — 0 บาท)
+# ยังไม่ได้ Deploy จนกว่าคุณจะพร้อมใช้งานจริง
+
+name = "chelsea-discord-notifier"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# เช็กข้อมูลทุก 1 นาที (ฟรี 100,000 requests/วัน บน Cloudflare Workers Free Plan)
+crons = ["* * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE_KV"
+id = "8fb9d436f5c44dde8070224ad503dcd4"
