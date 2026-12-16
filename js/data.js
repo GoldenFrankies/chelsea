@@ -241,7 +241,7 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["ปฏิกิริยาไว", "เล่นบอลกับเท้าดี", "อะคาเดมีเชลซี"],
       bio: "ผู้รักษาประตูมือสามชาวอังกฤษที่พร้อมสแตนด์บายลงเฝ้าเสาให้ทัพสิงห์บลูส์ในทุกรายการ",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/tsharmanlowe/", x: "https://x.com/T_SharmanLowe" }
     },
     {
       id: "slonina",
@@ -319,7 +319,7 @@ const CHELSEA_DATA = {
       stats: { apps: 8, goals: 0, assists: 1, cleanSheets: 1, rating: 7.5 },
       traits: ["สปีดต้นเร็ว", "เข้าปะทะดุดัน", "พาบอลขึ้นหน้า"],
       bio: "เซ็นเตอร์แบ็กชาวฝรั่งเศสที่มีความเร็วในการซ้อนพื้นที่และกล้าดวลหนึ่งต่อหนึ่งกับกองหน้าระดับท็อป",
-      socials: { instagram: "https://www.instagram.com/lawestt_/", x: "https://x.com/Wesley_Fofanaa" }
+      socials: { instagram: "", x: "https://x.com/Wesley_Fofanaa" }
     },
     {
       id: "lacroix",
@@ -338,7 +338,7 @@ const CHELSEA_DATA = {
       stats: { apps: 7, goals: 0, assists: 1, cleanSheets: 1, rating: 7.4 },
       traits: ["สกัดบอลแม่น", "ลูกกลางอากาศแกร่ง", "ความเร็วสูง"],
       bio: "ปราการหลังร่างสูงชาวฝรั่งเศสที่แข็งแกร่งทั้งเกมรับกลางอากาศและการดักตัดบอลจังหวะสวนกลับ",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/lacroix_maxence/", x: "https://x.com/LacroixMaxence" }
     },
     {
       id: "acheampong",
@@ -376,7 +376,7 @@ const CHELSEA_DATA = {
       stats: { apps: 8, goals: 0, assists: 1, cleanSheets: 1, rating: 7.3 },
       traits: ["เติมเกมรุกดุดัน", "ขยันวิ่งขึ้นลง", "ครอสบอลเร็ว"],
       bio: "แบ็กซ้ายพลังม้าชาวสเปนที่เติมเกมริมเส้นได้อย่างต่อเนื่องและมีความเหนียวแน่นในการดวลตัวต่อตัว",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/pepchavarria_/", x: "" }
     },
     {
       id: "hato",
@@ -395,7 +395,7 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 0, assists: 3, cleanSheets: 2, rating: 7.6 },
       traits: ["เล่นได้ทั้ง LB/CB", "จ่ายบอลทะลุช่อง", "เกินวัย"],
       bio: "กองหลังดาวรุ่งทีมชาติเนเธอร์แลนด์ที่เล่นได้อย่างสุขุมทั้งตำแหน่งแบ็กซ้ายและเซ็นเตอร์แบ็ก พร้อมสถิติแอสซิสต์ยอดเยี่ยม",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/jorrelhato/", x: "" }
     },
     {
       id: "gusto",
@@ -431,7 +431,7 @@ const CHELSEA_DATA = {
       stats: { apps: 4, goals: 0, assists: 0, cleanSheets: 2, rating: 7.2 },
       traits: ["วิงแบ็กสมัยใหม่", "สูงใหญ่คล่องตัว", "เกมรับอิตาเลียน"],
       bio: "วิงแบ็กดาวรุ่งชาวอิตาลีที่โดดเด่นทั้งพละกำลัง ความแข็งแกร่ง และการสอดขึ้นไปสนับสนุนเกมรุก",
-      socials: { instagram: "https://www.instagram.com/marcopalestra/", x: "" }
+      socials: { instagram: "https://www.instagram.com/marcopalestraa/", x: "" }
     },
     {
       id: "anselmino",
@@ -449,7 +449,7 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["เข้าบอลดุดัน", "ลูกกลางอากาศดี", "ดาวรุ่งอาร์เจนตินา"],
       bio: "ปราการหลังดาวรุ่งชาวอาร์เจนตินาที่มีความกล้าหาญในการเข้าสกัดและวางบอลยาวแม่นยำ",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/aaron.anselmino/", x: "" }
     },
     {
       id: "subuloye",
@@ -526,7 +526,7 @@ const CHELSEA_DATA = {
       stats: { apps: 10, goals: 1, assists: 1, cleanSheets: 3, rating: 7.9 },
       traits: ["เครื่องจักรตัดเกม", "แย่งบอลสุดเหนียว", "เชื่อมเกมเนียน"],
       bio: "มิดฟิลด์ตัวรับจอมขยันชาวเอกวาดอร์ที่เป็นเสาหลักในการกวาดล้างเกมรุกคู่แข่งและเปลี่ยนรับเป็นรุกให้ทีม",
-      socials: { instagram: "https://www.instagram.com/moisescaicedo/", x: "" }
+      socials: { instagram: "https://www.instagram.com/moi/", x: "" }
     },
     {
       id: "lavia",
@@ -599,7 +599,7 @@ const CHELSEA_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 7.0 },
       traits: ["วันเดอร์คิดวัย 16", "อะคาเดมีเชลซี", "ทักษะเฉพาะตัวสูง"],
       bio: "มิดฟิลด์วันเดอร์คิดวัยเพียง 16 ปีจากอะคาเดมีค็อบแฮมที่ได้รับโอกาสประเดิมสนามในพรีเมียร์ลีกแล้ว",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/mahdi.nicoll.jazuli/", x: "" }
     },
 
     // ==================== ปีก (WNG — แยกจากกองกลางตามจริง) ====================
@@ -639,7 +639,7 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 2, assists: 0, cleanSheets: 1, rating: 7.6 },
       traits: ["แซมบ้าเทคนิคจัด", "ตัดเข้าในยิงซ้าย", "เลี้ยงกินตัว 1v1"],
       bio: "ปีกขวาพรสวรรค์ระดับโลกชาวบราซิล เจ้าของฉายา Messinho ที่สร้างความปั่นป่วนให้แนวรับคู่แข่งทุกครั้งที่ลงสนาม",
-      socials: { instagram: "https://www.instagram.com/estevaowillian_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/estevaowilian_/", x: "" }
     },
     {
       id: "gittens",
@@ -714,7 +714,7 @@ const CHELSEA_DATA = {
       stats: { apps: 5, goals: 4, assists: 0, cleanSheets: 0, rating: 7.8 },
       traits: ["สูงใหญ่ 195 ซม.", "สปีดทะลุช่องเร็ว", "จบสกอร์เฉียบ"],
       bio: "กองหน้าร่างยักษ์ชาวดัตช์ที่ผสมผสานความสูงใหญ่เข้ากับความเร็วในการวิ่งทะลุไลน์แนวรับ ทำไปแล้ว 4 ประตูอย่างรวดเร็ว",
-      socials: { instagram: "https://www.instagram.com/teamemegha/", x: "" }
+      socials: { instagram: "https://www.instagram.com/emmanuelemegha/", x: "" }
     },
     {
       id: "welbeck",
@@ -732,7 +732,7 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 0, assists: 0, cleanSheets: 1, rating: 7.1 },
       traits: ["ประสบการณ์พรีเมียร์ลีก", "พักบอลเก่ง", "ขยันเพรสซิ่ง"],
       bio: "ศูนย์หน้ามากประสบการณ์ที่ช่วยเติมมิติเกมรุก การเก็บบอลแดนหน้า และการเพรสซิ่งช่วยทีม",
-      socials: { instagram: "https://www.instagram.com/dannywelbeck/", x: "" }
+      socials: { instagram: "https://www.instagram.com/dannywelbeck/", x: "https://x.com/DannyWelbeck" }
     },
     {
       id: "mheuka",
@@ -776,7 +776,7 @@ const CHELSEA_DATA = {
       stats: { apps: 1, goals: 0, assists: 0, cleanSheets: 0, rating: 7.2 },
       traits: ["ตัดลูกกลางอากาศ", "เซฟจังหวะสำคัญ", "ทีมชาติสเปน"],
       bio: "ผู้รักษาประตูชาวสเปนที่ถูกปล่อยยืมตัวไปเฝ้าเสาในศึกกัลโช่ เซเรีย อา กับโคโม่ ตลอดฤดูกาล 2026/27",
-      socials: { instagram: "", x: "" }
+      socials: { instagram: "https://www.instagram.com/robertsanchez_1/", x: "" }
     },
     {
       id: "jorgensen",
@@ -842,7 +842,7 @@ const CHELSEA_DATA = {
       stats: { apps: 0, goals: 0, assists: 0, cleanSheets: 0, rating: 7.1 },
       traits: ["ดาวรุ่งร่างสูง", "อ่านเกมนิ่ง", "ดวลลูกกลางอากาศ"],
       bio: "ปราการหลังดาวรุ่งชาวฝรั่งเศสที่ถูกปล่อยยืมตัวไปพัฒนาฝีเท้าในศึกลาลีกา สเปน กับเรอัล โซเซียดาด",
-      socials: { instagram: "https://www.instagram.com/msarr6_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/sarr/", x: "" }
     },
     {
       id: "essugo",
