@@ -319,7 +319,7 @@ const CHELSEA_DATA = {
       stats: { apps: 8, goals: 0, assists: 1, cleanSheets: 1, rating: 7.5 },
       traits: ["สปีดต้นเร็ว", "เข้าปะทะดุดัน", "พาบอลขึ้นหน้า"],
       bio: "เซ็นเตอร์แบ็กชาวฝรั่งเศสที่มีความเร็วในการซ้อนพื้นที่และกล้าดวลหนึ่งต่อหนึ่งกับกองหน้าระดับท็อป",
-      socials: { instagram: "", x: "https://x.com/Wesley_Fofanaa" }
+      socials: { instagram: "", x: "" }
     },
     {
       id: "lacroix",
