@@ -594,14 +594,26 @@
         ${p.traits.map((t) => `<span class="trait-pill">${t}</span>`).join("")}
       </div>
 
-      <div class="modal-socials">
-        <a class="modal-social-btn" href="${p.socials.instagram}" target="_blank" rel="noopener noreferrer">
-          Instagram นักเตะ ↗
-        </a>
-        <a class="modal-social-btn" href="${p.socials.x}" target="_blank" rel="noopener noreferrer">
+      ${
+        p.socials?.instagram || p.socials?.x
+          ? `<div class="modal-socials">
+        ${
+          p.socials?.instagram
+            ? `<a class="modal-social-btn" href="${p.socials.instagram}" target="_blank" rel="noopener noreferrer">
+          Instagram ↗
+        </a>`
+            : ""
+        }
+        ${
+          p.socials?.x
+            ? `<a class="modal-social-btn" href="${p.socials.x}" target="_blank" rel="noopener noreferrer">
           X (Twitter) ↗
-        </a>
-      </div>
+        </a>`
+            : ""
+        }
+      </div>`
+          : ""
+      }
     `;
 
     modal.classList.remove("hidden");
