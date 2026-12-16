@@ -1690,16 +1690,16 @@ img {
    ========================================================= */
 .socials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .social-card {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-  border-radius: var(--radius-md);
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
@@ -1712,10 +1712,10 @@ img {
 }
 
 .social-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(29, 99, 237, 0.12);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(29, 99, 237, 0.14);
   border: 1px solid var(--border-glass);
   display: flex;
   align-items: center;
@@ -1724,8 +1724,25 @@ img {
 }
 
 .social-icon-box svg {
-  width: 22px;
-  height: 22px;
+  width: 19px;
+  height: 19px;
+}
+
+.social-title-clean {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1024px) {
+  .socials-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .social-meta {
@@ -3291,10 +3308,19 @@ img {
 
   /* 8. Matches, Fixtures, Socials, Ratings & Modal พอดีจอ 100% */
   .matches-grid,
-  .fixtures-grid,
-  .socials-grid {
+  .fixtures-grid {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .socials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .social-card {
+    padding: 12px 12px;
+    gap: 10px;
   }
 
   .fixture-card,

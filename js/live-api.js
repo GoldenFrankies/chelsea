@@ -91,14 +91,39 @@
       .sort((a, b) => a.pos - b.pos);
   }
 
-  function matchLocalPlayerPhoto(playerName, fallbackSquad) {
-    const lower = (playerName || "").toLowerCase();
-    const match = (fallbackSquad || []).find((p) => {
-      const n = p.name.toLowerCase();
-      const last = n.split(" ").pop();
-      return lower === n || (last && last.length > 3 && lower.includes(last));
-    });
+  function normalizePlayerName(name) {
+    return String(name || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function matchLocalPlayerPhoto(playerName, fallbackSquad, jerseyNumber) {
+    const norm = normalizePlayerName(playerName);
+    const tokens = norm.split(/\s+/).filter((t) => t.length >= 4);
+    const allPlayers = fallbackSquad || [];
+
+    let match = allPlayers.find((p) => normalizePlayerName(p.name) === norm);
+    if (!match) {
+      match = allPlayers.find((p) => {
+        const pn = normalizePlayerName(p.name);
+        const last = pn.split(/\s+/).pop();
+        return last && last.length >= 4 && norm.includes(last);
+      });
+    }
+    if (!match && tokens.length) {
+      match = allPlayers.find((p) => {
+        const pn = normalizePlayerName(p.name);
+        const pTokens = pn.split(/\s+/).filter((t) => t.length >= 4);
+        return tokens.some((t) => pTokens.includes(t) || normalizePlayerName(p.id) === t);
+      });
+    }
+    if (!match && jerseyNumber !== undefined && jerseyNumber !== null && String(jerseyNumber).trim() !== "") {
+      match = allPlayers.find((p) => String(p.number) === String(jerseyNumber).trim());
+    }
     return {
+      id: match?.id || "",
       photo: match?.photo || "",
       thaiName: match?.thaiName || playerName,
       number: match?.number || "-",
@@ -623,6 +648,11 @@
       patch.liveMatch = baseMatch;
     }
 
+    patch.completedMatchRefs = completedEvents.map((ev) => ({
+      id: ev.id,
+      leagueSlug: ev.league?.slug || "eng.1"
+    }));
+
     return patch;
   }
 
@@ -636,8 +666,92 @@
     return parseMatchSummaryToRatings(json, squad);
   }
 
+  // รวมสถิติจริงของนักเตะเชลซี "ครบทุกรายการ" (PL + บอลยุโรป + FA Cup + Carabao Cup) จากทุกนัดที่แข่งจบแล้วในฤดูกาลนี้
+  async function fetchAllCompSquadStats(matchRefs, baseSquad) {
+    if (!Array.isArray(matchRefs) || !matchRefs.length || !Array.isArray(baseSquad)) return null;
+
+    const totals = {};
+    const BATCH_SIZE = 6;
+
+    for (let i = 0; i < matchRefs.length; i += BATCH_SIZE) {
+      const batch = matchRefs.slice(i, i + BATCH_SIZE);
+      const responses = await Promise.allSettled(
+        batch.map((m) =>
+          fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${m.leagueSlug}/summary?event=${m.id}`)
+            .then((r) => (r.ok ? r.json() : null))
+        )
+      );
+
+      for (const res of responses) {
+        if (res.status !== "fulfilled" || !res.value) continue;
+        const sum = res.value;
+        const rosters = sum.rosters || [];
+        const cheRoster = rosters.find((r) => String(r.team?.id) === CHELSEA_ESPN_ID);
+        if (!cheRoster || !Array.isArray(cheRoster.roster)) continue;
+
+        const evGoals = new Map();
+        for (const ke of sum.keyEvents || []) {
+          const t = (ke.type?.text || "").toLowerCase();
+          if (!t.includes("goal") || t.includes("own goal") || /own goal/i.test(ke.text || "")) continue;
+          const tid = ke.team?.id ? String(ke.team.id) : "";
+          if (tid && tid !== CHELSEA_ESPN_ID) continue;
+          const aid = ke.participants?.[0]?.athlete?.id ? String(ke.participants[0].athlete.id) : "";
+          if (aid) evGoals.set(aid, (evGoals.get(aid) || 0) + 1);
+        }
+
+        const played = cheRoster.roster.filter((p) => p.starter || p.subbedIn);
+        for (const entry of played) {
+          const athlete = entry.athlete || {};
+          const name = athlete.displayName || "";
+          const local = matchLocalPlayerPhoto(name, baseSquad, entry.jersey);
+          if (!local.id) continue;
+
+          const statsArr = entry.stats || [];
+          const statGoals = getStatVal(statsArr, "totalGoals", 0);
+          const goals = Math.max(statGoals, athlete.id ? (evGoals.get(String(athlete.id)) || 0) : 0);
+          const assists = getStatVal(statsArr, "goalAssists", 0);
+          const shotsOnTarget = getStatVal(statsArr, "shotsOnTarget", 0);
+          const saves = getStatVal(statsArr, "saves", 0);
+          const yellowCards = getStatVal(statsArr, "yellowCards", 0);
+          const redCards = getStatVal(statsArr, "redCards", 0);
+
+          let score = 6.6;
+          score += goals * 1.15;
+          score += assists * 0.75;
+          score += Math.min(shotsOnTarget, 4) * 0.22;
+          score += Math.min(saves, 6) * 0.25;
+          score -= yellowCards * 0.35;
+          score -= redCards * 1.8;
+          if (entry.starter) score += 0.25;
+          score = Math.max(4.5, Math.min(9.9, Number(score.toFixed(1))));
+
+          if (!totals[local.id]) {
+            totals[local.id] = { apps: 0, goals: 0, assists: 0, ratingSum: 0, ratingCount: 0 };
+          }
+          totals[local.id].apps += 1;
+          totals[local.id].goals += goals;
+          totals[local.id].assists += assists;
+          totals[local.id].ratingSum += score;
+          totals[local.id].ratingCount += 1;
+        }
+      }
+    }
+
+    const result = {};
+    for (const [id, t] of Object.entries(totals)) {
+      result[id] = {
+        apps: t.apps,
+        goals: t.goals,
+        assists: t.assists,
+        rating: t.ratingCount ? Number((t.ratingSum / t.ratingCount).toFixed(1)) : 7.0
+      };
+    }
+    return Object.keys(result).length ? result : null;
+  }
+
   global.CHELSEA_LIVE_API = {
     fetchLiveChelseaData,
-    fetchMatchDetailById
+    fetchMatchDetailById,
+    fetchAllCompSquadStats
   };
 })(window);

@@ -6,8 +6,10 @@
 
   const LIVE_DATA_URL = "";
   const LIVE_CACHE_KEY = "chelsea_hub_live_cache_v1";
+  const SQUAD_STATS_CACHE_KEY = "chelsea_squad_stats_v1";
   const LIVE_CACHE_MAX_AGE_MS = 48 * 60 * 60 * 1000;
   let hasLiveHeroData = false;
+  let isSyncingSquadStats = false;
 
   let state = {
     data: CHELSEA_DATA,
@@ -689,23 +691,23 @@
   function renderSocials() {
     const grid = document.getElementById("socials-grid");
     grid.innerHTML = state.data.officialChannels
-      .map(
-        (ch) => `
-        <a class="social-card" href="${ch.url}" target="_blank" rel="noopener noreferrer">
+      .map((ch) => {
+        const shortName =
+          ch.name === "Official Website"
+            ? "Website"
+            : ch.name === "X (Twitter)"
+            ? "X"
+            : ch.name;
+        return `
+        <a class="social-card" href="${ch.url}" target="_blank" rel="noopener noreferrer" aria-label="${ch.name}">
           <div class="social-icon-box" style="color: ${ch.accent}">
             ${SOCIAL_ICONS[ch.icon] || SOCIAL_ICONS.web}
           </div>
-          <div class="social-meta">
-            <div class="social-name">
-              <span>${ch.name}</span>
-              <span class="social-handle">${ch.handle}</span>
-            </div>
-            <p class="social-desc">${ch.desc}</p>
-          </div>
+          <span class="social-title-clean">${shortName}</span>
           <span class="social-arrow">↗</span>
         </a>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
@@ -1294,6 +1296,72 @@
     }
   }
 
+  function loadSquadStatsCache() {
+    try {
+      const raw = localStorage.getItem(SQUAD_STATS_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.statsMap) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveSquadStatsCache(signature, statsMap) {
+    try {
+      localStorage.setItem(
+        SQUAD_STATS_CACHE_KEY,
+        JSON.stringify({ signature, savedAt: Date.now(), statsMap })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  function applySquadStatsMap(statsMap) {
+    if (!statsMap || !Array.isArray(state.data.squad)) return;
+    state.data.squad = state.data.squad.map((p) => {
+      const live = statsMap[p.id];
+      if (!live) return p;
+      return {
+        ...p,
+        stats: {
+          ...p.stats,
+          apps: live.apps,
+          goals: live.goals,
+          assists: live.assists,
+          rating: live.rating
+        }
+      };
+    });
+  }
+
+  async function syncSquadStatsBackground(matchRefs) {
+    if (isSyncingSquadStats || !window.CHELSEA_LIVE_API?.fetchAllCompSquadStats) return;
+    if (!Array.isArray(matchRefs) || !matchRefs.length) return;
+    const signature = `${matchRefs.length}_${matchRefs[matchRefs.length - 1]?.id || ""}`;
+    const cached = loadSquadStatsCache();
+    if (cached && cached.signature === signature && cached.statsMap) {
+      applySquadStatsMap(cached.statsMap);
+      renderSquad();
+      return;
+    }
+    isSyncingSquadStats = true;
+    try {
+      const statsMap = await window.CHELSEA_LIVE_API.fetchAllCompSquadStats(matchRefs, CHELSEA_DATA.squad);
+      if (statsMap) {
+        saveSquadStatsCache(signature, statsMap);
+        applySquadStatsMap(statsMap);
+        renderSquad();
+      }
+    } catch (err) {
+      console.warn("ดึงสถิติรวมทุกรายการของนักเตะไม่สำเร็จ:", err);
+    } finally {
+      isSyncingSquadStats = false;
+    }
+  }
+
   async function syncLiveData() {
     if (!window.CHELSEA_LIVE_API) {
       hasLiveHeroData = true;
@@ -1323,6 +1391,9 @@
       }
 
       if (navStatus) navStatus.innerHTML = '<span class="nav-status-prefix">AUTO DATA </span>LIVE';
+      if (patch.completedMatchRefs) {
+        syncSquadStatsBackground(patch.completedMatchRefs);
+      }
     } catch (err) {
       hasCompletedInitialLiveSync = true;
       hasLiveHeroData = true;
@@ -1346,6 +1417,10 @@
     if (cachedPatch) {
       applyLivePatch(cachedPatch);
       hasLiveHeroData = true;
+    }
+    const cachedSquadStats = loadSquadStatsCache();
+    if (cachedSquadStats && cachedSquadStats.statsMap) {
+      applySquadStatsMap(cachedSquadStats.statsMap);
     }
 
     renderHero();
