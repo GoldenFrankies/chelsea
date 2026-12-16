@@ -526,7 +526,7 @@ const CHELSEA_DATA = {
       stats: { apps: 10, goals: 1, assists: 1, cleanSheets: 3, rating: 7.9 },
       traits: ["เครื่องจักรตัดเกม", "แย่งบอลสุดเหนียว", "เชื่อมเกมเนียน"],
       bio: "มิดฟิลด์ตัวรับจอมขยันชาวเอกวาดอร์ที่เป็นเสาหลักในการกวาดล้างเกมรุกคู่แข่งและเปลี่ยนรับเป็นรุกให้ทีม",
-      socials: { instagram: "https://www.instagram.com/moises_caicedo55/", x: "" }
+      socials: { instagram: "https://www.instagram.com/moisescaicedo/", x: "" }
     },
     {
       id: "lavia",
@@ -639,7 +639,7 @@ const CHELSEA_DATA = {
       stats: { apps: 6, goals: 2, assists: 0, cleanSheets: 1, rating: 7.6 },
       traits: ["แซมบ้าเทคนิคจัด", "ตัดเข้าในยิงซ้าย", "เลี้ยงกินตัว 1v1"],
       bio: "ปีกขวาพรสวรรค์ระดับโลกชาวบราซิล เจ้าของฉายา Messinho ที่สร้างความปั่นป่วนให้แนวรับคู่แข่งทุกครั้งที่ลงสนาม",
-      socials: { instagram: "https://www.instagram.com/estevaowilian_/", x: "" }
+      socials: { instagram: "https://www.instagram.com/estevaowillian_/", x: "" }
     },
     {
       id: "gittens",
@@ -714,7 +714,7 @@ const CHELSEA_DATA = {
       stats: { apps: 5, goals: 4, assists: 0, cleanSheets: 0, rating: 7.8 },
       traits: ["สูงใหญ่ 195 ซม.", "สปีดทะลุช่องเร็ว", "จบสกอร์เฉียบ"],
       bio: "กองหน้าร่างยักษ์ชาวดัตช์ที่ผสมผสานความสูงใหญ่เข้ากับความเร็วในการวิ่งทะลุไลน์แนวรับ ทำไปแล้ว 4 ประตูอย่างรวดเร็ว",
-      socials: { instagram: "https://www.instagram.com/emmanuelemegha/", x: "" }
+      socials: { instagram: "https://www.instagram.com/teamemegha/", x: "" }
     },
     {
       id: "welbeck",
